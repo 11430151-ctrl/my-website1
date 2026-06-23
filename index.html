@@ -1,10 +1,136 @@
-
 <!DOCTYPE html>
-<html>
+<html lang="zh-Hant">
 <head>
-    <title>我的網站</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>測測你的ABO性別</title>
+
+<style>
+    body {
+        font-family: "Microsoft JhengHei", sans-serif;
+        background: #f8f0ff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+    }
+
+    .container {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        width: 350px;
+    }
+
+    h1 {
+        text-align: center;
+        color: #a04cff;
+        margin-bottom: 25px;
+    }
+
+    .field {
+        margin-bottom: 15px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        box-sizing: border-box;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        background: #f9f9f9;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 8px;
+        background: #a04cff;
+        color: white;
+        font-size: 18px;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+
+    button:hover {
+        background: #8a39e6;
+    }
+</style>
 </head>
 <body>
-    <h1>歡迎來到我的網站</h1>
+
+<div class="container">
+    <h1>測測你的ABO性別</h1>
+
+    <div class="field">
+        <label>妳的ABO性別</label>
+        <input type="text" id="myAbo" readonly>
+    </div>
+
+    <div class="field">
+        <label>妳的信息素</label>
+        <input type="text" id="myPheromone" readonly>
+    </div>
+
+    <div class="field">
+        <label>妳戀人的ABO性別</label>
+        <input type="text" id="loverAbo" readonly>
+    </div>
+
+    <div class="field">
+        <label>妳戀人的信息素</label>
+        <input type="text" id="loverPheromone" readonly>
+    </div>
+
+    <button onclick="startTest()">開始</button>
+</div>
+
+<script>
+const aboList = [
+    "女omega",
+    "女alpha",
+    "女beta",
+    "女enigma"
+];
+
+const pheromoneList = [
+    "草莓味",
+    "薄荷味",
+    "橙子味",
+    "香草味",
+    "火鍋味",
+    "檸檬味",
+    "草莓伏特加",
+    "葡萄味"
+];
+
+function randomChoice(array) {
+    return array[Math.floor(Math.random() * array.length)];
+}
+
+function startTest() {
+    document.getElementById("myAbo").value =
+        randomChoice(aboList);
+
+    document.getElementById("myPheromone").value =
+        randomChoice(pheromoneList);
+
+    document.getElementById("loverAbo").value =
+        randomChoice(aboList);
+
+    document.getElementById("loverPheromone").value =
+        randomChoice(pheromoneList);
+}
+</script>
+
 </body>
 </html>
